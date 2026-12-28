@@ -96,6 +96,8 @@ L'école a des partenariats avec des organismes de langues qui permettent de pas
 
 Pour les étudiants tunisiens, un examen DELF est inclus dans les frais du cycle ingénieur.
 
+L'école organise une session du TEF Canada le 14 novembre 2026.
+
 ## Vie étudiante
 
 Les clubs de l'école comprennent notamment IEEE EPS, Enactus, Polyrobots, Microsoft Polytechnique Club, Google Club EPS, ACM EPS, PolySecurinets, ARSII, PolyBio, Poly Nations, Poly Auto, Tunivisions EPS, le Croissant Rouge, la radio CRIPES, le club E-Sports et le Poly ESTIM Sport Club.
