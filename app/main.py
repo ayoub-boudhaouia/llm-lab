@@ -20,7 +20,7 @@ RAG = os.environ.get("RAG", "0").strip().lower() in ("1", "true", "oui", "yes")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "bge-m3")
 RAG_FICHIER = os.environ.get("RAG_FICHIER", os.path.join(ICI, "connaissances.md"))
 RAG_K = int(os.environ.get("RAG_K", "3"))                  # passages donnés au modèle
-RAG_SEUIL = float(os.environ.get("RAG_SEUIL", "0.45"))      # similarité minimale d'un passage
+RAG_SEUIL = float(os.environ.get("RAG_SEUIL", "0.50"))      # similarité minimale d'un passage
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -32,7 +32,7 @@ class Conversation(BaseModel):
 
 async def flux_ollama(messages):
     """Produit le texte généré, morceau par morceau."""
-    corps = {"model": MODEL, "messages": messages, "stream": True}
+    corps = {"model": MODEL, "messages": messages, "stream": True, "options": {"temperature": 0}}
     async with httpx.AsyncClient(timeout=None) as client:
         async with client.stream("POST", f"{OLLAMA_URL}/api/chat", json=corps) as r:
             r.raise_for_status()
@@ -120,8 +120,9 @@ async def rechercher(question, k=RAG_K):
 def consigne(passages):
     refs = "\n".join(f"[{p['numero']}] {p['theme']} : {p['texte']}" for p in passages)
     return ("\n\nInformations de référence, tirées des documents de l'école :\n" + refs +
-            "\n\nRéponds à partir de ces informations. Si elles ne contiennent pas la réponse, "
-            "dis que tu ne sais pas et renvoie vers le service admission.")
+            "\n\nRéponds uniquement à partir de ces informations, de façon concise. "
+            "N'invente et n'ajoute aucune date, aucun chiffre ni aucun fait absent des extraits. "
+            "Si elles ne contiennent pas la réponse, dis que tu ne sais pas et renvoie vers le service admission.")
 
 
 _taches = set()
